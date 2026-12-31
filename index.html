@@ -694,7 +694,20 @@ header .topbtn{background:#202f54aa;border:1px solid #7890b477;border-radius:14p
 @keyframes vs-event-enter{from{opacity:.2;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.vs-twist-banner,.vs-impact{animation:none!important}}
 
-</style></head><body><div class="app"><header><h1>TRIVIA<span class="yellow">·</span>SEIS</h1><button id="newgame" class="topbtn" type="button">↻ Nueva partida</button><button id="exitLocal" type="button" hidden>✕ Salir y borrar</button></header>
+</style><style>
+.duel-panel{margin:10px 0;padding:12px 14px;text-align:left;background:#101d39;border:1px solid #415982;border-radius:15px;color:#f4f8ff;font-size:15px;line-height:1.35}
+.duel-panel strong{display:block;color:#78f3cd;font-weight:850}
+.duel-panel small{display:block;font-size:13px;color:#c5d5ef;margin-top:4px}
+.duel-panel small+strong{margin-top:10px}
+.duel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px;overflow-wrap:anywhere}
+.duel-option{background:#223860;color:#fff;border:1px solid #536e9a;min-height:45px;padding:8px 5px;border-radius:11px;font:bold 14px/1.2 system-ui;cursor:pointer}
+.duel-option b{color:#8cf3c9;white-space:nowrap}
+.duel-option:last-child:nth-child(odd){grid-column:1/-1}
+.duel-option:is(:active,:focus-visible){background:#10655f;outline:2px solid #78f3cd}
+.duel-track{display:flex;gap:3px;margin:9px 0}
+.duel-track i{height:8px;flex:1;border-radius:3px}
+</style>
+</head><body><div class="app"><header><h1>TRIVIA<span class="yellow">·</span>SEIS</h1><button id="newgame" class="topbtn" type="button">↻ Nueva partida</button><button id="exitLocal" type="button" hidden>✕ Salir y borrar</button></header>
 <section id="setup" class="pane setup-compact">
   <div class="setup-brand"><span class="setup-kicker">🎯 DUELO DE TRIVIAL</span><span class="setup-total">6.263 preguntas</span></div>
   <h2 class="setup-title">¿Quién conseguirá los 6 quesitos?</h2>
@@ -2616,7 +2629,7 @@ function vsScoreboard(r){
 }
 function vsHeader(r){
  const live=r.phase==='vsQuestion';
- return '<div class="online-card '+(live?'vs-live-header':'')+'" style="padding:12px"><div class="online-flex"><span class="online-kicker">⚔️ VS · SALA '+esc(roomCode)+'</span><button class="online-exit" data-action="share">Compartir código</button></div>'+vsScoreboard(r)+'<div class="vs-round-badge">'+(r.vsRound?'RONDA '+r.vsRound+(r.vsRound>vsTotal(r)?' · MUERTE SÚBITA':' / '+vsTotal(r)):'DUELO SIMULTÁNEO')+'</div></div>';
+ return '<div class="online-card '+(live?'vs-live-header':'')+'" style="padding:12px"><div class="online-flex"><span class="online-kicker">⚔️ VS · SALA '+esc(roomCode)+'</span><button class="online-exit" data-action="share">Compartir código</button></div>'+vsScoreboard(r)+'<div class="vs-round-badge">'+(r.vsRound?'RONDA '+r.vsRound+(r.vsRound>vsTotal(r)?' · MUERTE SÚBITA':' / '+vsTotal(r)):'DUELO SIMULTÁNEO')+(['vsCountdown','vsQuestion'].includes(r.phase)&&r.vsRound<=vsTotal(r)?' · ◆ BOTE '+vsPotValue(r):'')+'</div></div>';
 }
 function vsTwistBanner(r){
  if(r.vsRaidActive)return '<div class="vs-twist-banner raid">⚔️ ASALTO DE QUESITOS<small>El ganador roba un quesito del rival (−1.000 para el rival y +1.000 si aún no lo tenía), gana hasta 350 puntos y el rival pierde hasta 350. Si no hay quesitos que robar, recibe +350 puntos.</small></div>';
@@ -2666,6 +2679,51 @@ function vsResultCell(r,w){
  const timing=a&&Number.isFinite(time)?'<div class="vs-answer-timing">⏱ '+(time/1000).toFixed(1)+' s desde el inicio</div>':'';
  return '<div class="vs-result-player"><div style="font-size:12px;color:#c2cfee">'+esc(vsName(w))+'</div><strong class="'+(good?'vs-correct':'vs-wrong')+'">'+(good?'✓ ACERTÓ':'✕ FALLÓ')+'</strong><div class="vs-answer-text">'+esc(answer)+'</div>'+timing+fast+cheeseNote+'<strong>'+(points>=0?'+':'')+vsPts(points)+' pts</strong></div>';
 }
+function vsDraftOwner(r){
+ const next=Number(r.vsRound)+1;
+ if(next%3||next>=vsTotal(r)||next===Number(r.vsCurseRound))return null;
+ const gap=vsTotalScore(r,'host')-vsTotalScore(r,'guest');
+ return gap>0?'guest':gap<0?'host':null;
+}
+function vsDraftHtml(r){
+ const owner=vsDraftOwner(r);
+ if(!owner)return '';
+ if(owner!==role||r.vsReady?.[role])return '<p class="vs-ready-state">'+(Number.isInteger(r.vsPick)?'Siguiente categoría · '+esc(labels[r.vsPick]):r.vsReady?.[owner]?'Categoría al azar':esc(vsName(owner))+' elige categoría')+'</p>';
+ const choices=labels.map((label,i)=>{
+  if(i===r.cat)return '';
+  const near=Number(r.vsCheeseProgress?.[role]?.[i])===1&&!vsOwnedCheeses(r,role).includes(i);
+  return '<button type="button" class="duel-option" data-action="vsDraft" data-cat="'+i+'">'+emojis[i]+' '+esc(label)+(near?' <b>🧀 1/2</b>':'')+'</button>';
+ }).join('');
+ return '<section class="duel-panel"><strong>Elige la próxima categoría</strong><small>Vas por detrás. Toca una para confirmar y quedar listo.</small><div class="duel-grid">'+choices+'</div></section>';
+}
+function vsPotValue(r){return Math.min(600,Math.max(150,Number(r.vsPot)||150))}
+function vsPayPot(r){
+ if(r.vsRound>vsTotal(r))return;
+ const amount=vsPotValue(r),final=r.vsRound===vsTotal(r);
+ const correct=vsWho.filter(w=>r.vsAnswers?.[w]?.correct);
+ const winner=correct.length===1?correct[0]:final?vsRoundWinner(r):null;
+ if(winner){
+  vsModifyScore(r,winner,amount);
+  r.vsEffects.push({kind:'raid',text:'◆ '+vsName(winner)+' gana el bote · +'+amount});
+  r.vsPot=150;
+ }else if(!final){
+  r.vsPot=Math.min(600,amount+150);
+  r.vsEffects.push({kind:'pot',text:'◆ Bote para la siguiente ronda · '+r.vsPot+' puntos'});
+ }else if(correct.length===2){
+  for(const w of vsWho)vsModifyScore(r,w,amount/2);
+  r.vsEffects.push({kind:'pot',text:'Mismo tiempo · +'+amount/2+' para cada uno'});
+ }else r.vsEffects.push({kind:'pot',text:'Bote final desierto'});
+}
+function vsPulse(r){
+ const rival=other(role),gap=vsTotalScore(r,role)-vsTotalScore(r,rival);
+ const hist=Object.values(r.vsHistory||{}).filter(x=>x.totals);
+ if(!hist.length)return '';
+ const lead=x=>x.totals[role]-x.totals[rival],last=hist.length>1?lead(hist[hist.length-2]):0;
+ const title=!gap?'Empate':gap>0?(last<0?'¡Remontada! ':'Vas por delante · ')+(gap)+' pts':last>0?'Tu rival se adelanta · '+(-gap)+' pts':'A '+(-gap)+' pts del rival';
+ const cells=hist.map(x=>'<i style="background:'+(lead(x)>0?'#64e7c1':lead(x)<0?'#ff8999':'#b8c5dd')+'" title="Ronda '+x.round+' · '+lead(x)+'"></i>').join('');
+ const stats=vsWho.map(w=>'<div>'+esc(vsName(w))+'<br><b>'+hist.filter(x=>x.hits?.[w]).length+'</b> aciertos · <b>'+hist.filter(x=>x.duel===w).length+'</b> victorias</div>').join('');
+ return '<section class="duel-panel"><strong>'+title+'</strong><div class="duel-track">'+cells+'</div><small>Líder por ronda · <span style="color:#64e7c1">Tú</span> / <span style="color:#ff8999">Rival</span> / Gris si hay empate</small>'+(r.phase==='vsFinished'?'<div class="duel-grid">'+stats+'</div><small>Gana la ronda quien acierta antes.</small>':'')+'</section>';
+}
 function showVsRoom(r){
  root.classList.toggle('vs-playing',r.phase==='vsQuestion');
  const field=$('vsAnswer');
@@ -2676,6 +2734,7 @@ function showVsRoom(r){
   const chooser=role==='host'?'<div class="vs-round-badge" style="margin:14px 0 8px">ELIGE EL NÚMERO DE PREGUNTAS</div><div class="vs-power-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+[10,15,20].map(n=>'<button type="button" class="vs-power '+(total===n?'active':'')+'" data-action="vsLength" data-count="'+n+'" style="min-height:52px;font-size:20px">'+n+'</button>').join('')+'</div>':
     '<p class="vs-ready-state">📋 '+total+' preguntas seleccionadas. Esperando a que el anfitrión confirme.</p>';
   html+='<div class="vs-mode-card"><div class="vs-title">⚔️ DUELO DE SABERES</div><p class="vs-subtitle">Misma pregunta, mismo momento. '+total+' rondas para decidir quién gana.</p>'+chooser+
+  '<section class="duel-panel"><strong>◆ Bote de 150 a 600 puntos</strong><small>Si solo tú aciertas, lo cobras. Si los dos acertáis o los dos falláis, sube 150. En la final gana el acierto más rápido.</small><strong>Elige para remontar</strong><small>Antes de cada tercera ronda, quien va detrás elige categoría. Se exceptúan la final y la categoría maldita.</small></section>'+
   '<div class="vs-rules-grid"><div class="vs-rule"><strong>🧀 Conquista quesitos</strong>Cada jugador necesita acertar 2 preguntas de la misma categoría para conseguir su quesito (+1.000 puntos). Los dos podéis conseguir el de una misma categoría.</div>'+
   '<div class="vs-rule"><strong>⚔️ Asalto</strong>El vencedor roba un quesito del rival y gana hasta 350 puntos; el rival pierde hasta 350. Si ya tenía ese quesito no suma 1.000 de nuevo.</div>'+
   '<div class="vs-rule"><strong>💥 Penalización</strong>En rondas anunciadas, fallar o no contestar resta hasta 450 puntos.</div>'+
@@ -2710,17 +2769,17 @@ function showVsRoom(r){
   const tie=vsTotalScore(r,'host')===vsTotalScore(r,'guest');
   html+='<div class="vs-mode-card"><div class="vs-round-badge">RESULTADO · RONDA '+r.vsRound+'</div>'+vsBonusBanner(r)+vsTwistBanner(r)+vsFormatBanner(r)+
   '<h2 class="online-question">'+esc(vsRoomQuestion(r)?.[2]||'Pregunta sin datos sincronizados')+'</h2><p class="vs-subtitle">Respuesta correcta: <b style="color:#ffe29a">'+esc(vsRoomQuestion(r)?.[3]||'No verificable')+'</b></p>'+
-  vsPowerBanner(r)+'<div class="vs-result-row">'+vsResultCell(r,'host')+vsResultCell(r,'guest')+'</div>'+vsImpactHtml(r)+
+  vsPowerBanner(r)+'<div class="vs-result-row">'+vsResultCell(r,'host')+vsResultCell(r,'guest')+'</div>'+vsImpactHtml(r)+vsPulse(r)+vsDraftHtml(r)+
   
   (r.vsRound>=vsTotal(r)&&tie?'<p class="vs-ready-state">⚡ ¡EMPATE! La siguiente será de MUERTE SÚBITA.</p>':'')+
-  (ready?'<p class="vs-ready-state">✅ Listo. Esperando al rival…</p>':'<button class="online-btn" data-action="vsReady">LISTO PARA LA SIGUIENTE →</button>')+
+  (ready?'<p class="vs-ready-state">✅ Listo. Esperando al rival…</p>':'<button class="online-btn" data-action="vsReady">'+(vsDraftOwner(r)===role?'DEJAR AL AZAR →':r.vsRound>=vsTotal(r)&&!tie?'VER RESULTADOS →':'LISTO PARA LA SIGUIENTE →')+'</button>')+
   '<p class="vs-legend">La siguiente ronda empieza cuando ambos estéis preparados.</p></div>';
  }else if(r.phase==='vsFinished'){
   const host=vsTotalScore(r,'host'),guest=vsTotalScore(r,'guest');
   const winner=host===guest?null:host>guest?'host':'guest';
   const mine=r.vsRematch?.[role]===true,rival=r.vsRematch?.[other(role)]===true;
   html+='<div class="vs-mode-card" style="text-align:center"><div style="font-size:65px">🏆</div><h2 class="vs-title">'+(winner?'¡GANA '+esc(vsName(winner)).toUpperCase()+'!':'¡EMPATE!')+'</h2><p class="vs-subtitle">Final tras '+r.vsRound+' rondas</p>'+vsScoreboard(r)+
-  '<p class="vs-legend">Podéis jugar otra partida de 10, 15 o 20 preguntas desde cero sin cambiar de sala ni volver a compartir el código.</p>'+
+  vsPulse(r)+'<p class="vs-legend">Podéis jugar otra partida de 10, 15 o 20 preguntas desde cero sin cambiar de sala ni volver a compartir el código.</p>'+
   (mine?'<p class="vs-ready-state">✅ Revancha solicitada. Esperando al otro jugador…</p>':
    (rival?'<p class="vs-ready-state">⚔️ Tu rival quiere la revancha.</p>':'')+
    '<button class="online-btn" data-action="vsRematch">🔄 '+(rival?'ACEPTAR REVANCHA':'REPETIR PARTIDA')+' · MISMA SALA</button>')+
@@ -2753,10 +2812,13 @@ function vsPickRound(r){
   rated.sort((a,b)=>a.rate-b.rate||b.played-a.played||Math.random()-.5);
   cat=rated[0].cat;r.vsCurseActive=true;r.vsCurseTarget=leader;
  }
+ const drafted=!!vsDraftOwner(r)&&options.includes(r.vsPick);
+ if(drafted)cat=r.vsPick;
+ delete r.vsPick;
  const rapid=round<=vsTotal(r)&&r.vsRapidSchedule?.[round]===true;
  const wantsHard=round>=vsTotal(r)||(!rapid&&Math.random()<.38);
  let id=-1,format='text',choices=[];
- const surpriseId=!rapid&&!r.vsRaidActive&&!r.vsPenaltyActive?(window.TRIVIA_SURPRISE_PICK?.(r.used,!!r.surpriseSeen)??-1):-1;
+ const surpriseId=!drafted&&!rapid&&!r.vsRaidActive&&!r.vsPenaltyActive?(window.TRIVIA_SURPRISE_PICK?.(r.used,!!r.surpriseSeen)??-1):-1;
  if(Number.isInteger(surpriseId)&&surpriseId>=0&&vsSnapshotQuestion(BANK[surpriseId])){
   id=surpriseId;r.surpriseSeen=true;
  }
@@ -2919,11 +2981,12 @@ function vsSettle(r){
    }
   }
  }
+ vsPayPot(r);
  r.vsCheeseDeltas={
   host:(vsOwnedCheeses(r,'host').length-cheesesBefore.host)*VS_CHEESE_POINTS,
   guest:(vsOwnedCheeses(r,'guest').length-cheesesBefore.guest)*VS_CHEESE_POINTS
  };
- (r.vsHistory??=[]).push({round:r.vsRound,qid:r.qid,gains:{...r.vsGains},first:r.vsFirst,bomb:!!r.vsBombActive,curse:!!r.vsCurseActive,raid:!!r.vsRaidActive,penalty:!!r.vsPenaltyActive,effects:r.vsEffects});
+ (r.vsHistory??=[]).push({totals:{host:vsTotalScore(r,'host'),guest:vsTotalScore(r,'guest')},hits:{host:!!host?.correct,guest:!!guest?.correct},duel:vsRoundWinner(r),round:r.vsRound,qid:r.qid,gains:{...r.vsGains},first:r.vsFirst,bomb:!!r.vsBombActive,curse:!!r.vsCurseActive,raid:!!r.vsRaidActive,penalty:!!r.vsPenaltyActive,effects:r.vsEffects});
  r.vsReady={host:false,guest:false};
  r.phase='vsReview';
  return true;
@@ -2945,6 +3008,7 @@ async function vsStart(){
  });
 }
 function vsResetMatch(r){
+ r.vsPot=150;delete r.vsPick;
  // Conserva jugadores, sala y preguntas ya utilizadas para que la revancha sea distinta.
  const total=vsTotal(r),{bets,hints}=vsPowerCounts(total);
  r.status='playing';r.phase='vsLobby';r.winner=null;r.cat=-1;r.qid=-1;
@@ -3017,9 +3081,15 @@ async function vsChooseOption(index){
   view.querySelectorAll('[data-action="vsChoose"]').forEach(button=>button.disabled=false);
  }
 }
-async function vsReady(){
+async function vsReady(pick=null){
+ const round=room?.vsRound,start=room?.vsStartAt;
  await tx(r=>{
   if(r.mode!=='versus'||r.phase!=='vsReview'||r.vsReady?.[role])return;
+  if(r.vsRound!==round||r.vsStartAt!==start||!vsWho.includes(role))return;
+  if(pick!==null){
+   if(vsDraftOwner(r)!==role||!Number.isInteger(pick)||pick<0||pick>5||pick===r.cat)return;
+   r.vsPick=pick;
+  }
   (r.vsReady??={})[role]=true;
   if(r.vsReady.host&&r.vsReady.guest){
    const a=vsTotalScore(r,'host'),b=vsTotalScore(r,'guest');
@@ -3247,6 +3317,7 @@ view.addEventListener('click',async e=>{
  if(action==='vsChoose')return vsChooseOption(Number(btn.dataset.choice));
  if(action==='vsBet')return vsPower('bet');
  if(action==='vsHint')return vsPower('hint');
+ if(action==='vsDraft')return vsReady(Number(btn.dataset.cat));
  if(action==='vsReady')return vsReady();
  if(action==='spin')return doSpin(false);
  if(action==='protected')return doSpin(true);
