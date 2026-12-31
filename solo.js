@@ -631,6 +631,50 @@ css.textContent += "\n/* Preguntas sorpresa: dorado. Intrusos: turquesa. Difíci
 css.textContent += "\n#soloRoot.solo-live .solo-checkpoint-panel,#soloRoot.solo-live .solo-offer-panel{\n display:flex;flex-direction:column;align-items:stretch;justify-content:center;\n gap:clamp(9px,2dvh,16px);padding:clamp(14px,3dvh,22px)!important;overflow:hidden;\n}\n#soloRoot.solo-live .solo-checkpoint-panel h2,#soloRoot.solo-live .solo-offer-panel h2{font-size:clamp(22px,5.9vw,32px);line-height:1.15;margin:0}\n#soloRoot.solo-live .solo-checkpoint-panel .solo-kicker{font-size:clamp(12px,3.5vw,16px);color:#96e6db}\n#soloRoot.solo-live .solo-checkpoint-panel .solo-note,#soloRoot.solo-live .solo-offer-panel .solo-note{font-size:clamp(13px,3.6vw,16px);line-height:1.35;margin:0}\n#soloRoot .solo-checkpoint-options{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;width:100%;margin:6px 0}\n#soloRoot .solo-checkpoint-choice{\n display:flex;flex-direction:column;text-align:left;align-items:flex-start;\n gap:3px;width:100%;min-height:77px;padding:13px 15px;\n border:1px solid #8a9dd1;border-radius:15px;\n color:#fff;background:linear-gradient(120deg,#2b3d67,#1a2d4c);font:inherit;cursor:pointer;\n}\n#soloRoot .solo-checkpoint-choice b{font-size:clamp(15px,4.2vw,19px);line-height:1.2}\n#soloRoot .solo-checkpoint-choice span{font-size:clamp(11px,3vw,13px);color:#c9dafa;line-height:1.2}\n#soloRoot .solo-checkpoint-choice:disabled{opacity:.38;cursor:not-allowed}\n#soloRoot .solo-checkpoint-foot{font-size:11px;color:#b3c4de;text-align:center;margin:0}\n#soloRoot.solo-live .solo-sprint-mini{\n display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:12px;row-gap:4px;\n width:100%;margin-top:auto;padding:8px 10px;border-radius:10px;\n background:#152a49;border:1px solid #42678b;color:#b7e3e9;\n font-size:clamp(11px,3vw,13px);line-height:1.2;font-weight:750;\n}\n#soloRoot.solo-live .solo-sprint-mini span{color:#ffe2a3}\n#soloRoot.solo-live.solo-keyboard .solo-sprint-mini{display:none}\n#soloRoot.solo-live.solo-tight .solo-checkpoint-panel,#soloRoot.solo-live.solo-tight .solo-offer-panel{gap:8px;padding:10px!important}\n#soloRoot.solo-live.solo-tight .solo-checkpoint-choice{min-height:62px;padding:9px 11px}\n";
 css.textContent += "\n/* Pantalla de resultado: pregunta, evaluación y respuestas se muestran juntas arriba. */\n#soloRoot.solo-live .solo-result-panel{\n justify-content:flex-start!important;\n align-items:stretch;\n gap:clamp(6px,1.2dvh,11px)!important;\n}\n#soloRoot.solo-live .solo-result-panel h2{\n display:block!important;\n flex:0 1 auto!important;\n align-self:stretch;\n min-height:0!important;\n height:auto!important;\n max-height:min(28dvh,240px);\n margin:clamp(7px,1.6dvh,16px) 0 clamp(8px,1.5dvh,14px)!important;\n padding:0 4px;\n font-size:clamp(20px,5.5vw,28px)!important;\n line-height:1.2!important;\n text-align:center;\n text-wrap:balance;\n overflow:hidden;\n}\n#soloRoot.solo-live .solo-result-panel .solo-ok,\n#soloRoot.solo-live .solo-result-panel .solo-no{margin:0!important}\n#soloRoot.solo-live .solo-result-panel .solo-result-answers{margin:0!important}\n#soloRoot.solo-live .solo-result-panel .solo-effect-log{margin:0!important}\n#soloRoot.solo-live .solo-result-panel .solo-note{\n margin:0!important;\n font-size:clamp(12px,3.2vw,14px)!important;\n line-height:1.35!important;\n}\n#soloRoot.solo-live .solo-result-panel .solo-cta{\n margin:clamp(6px,1.2dvh,12px) 0 0!important;\n}\n#soloRoot.solo-live.solo-tight .solo-result-panel h2{\n font-size:clamp(18px,5vw,25px)!important;margin:3px 0 6px!important\n}\n#soloRoot.solo-live .solo-result-panel.solo-cramped h2{\n max-height:20dvh;font-size:clamp(16px,4.5vw,21px)!important;\n margin:2px 0 5px!important;\n}\n";
 css.textContent += "\n#soloRoot.solo-live .solo-result-panel .solo-hint-cost{\n width:100%;padding:7px 10px;border-radius:9px;\n color:#ffe7a9;background:#403520;\n border:1px solid #94754c;\n font-size:clamp(11px,3vw,13px);font-weight:800;\n line-height:1.25;text-align:center;\n}\n#soloRoot.solo-live .solo-question-panel [data-solo=\"hint\"]{\n white-space:normal;line-height:1.12;\n}\n";
+css.textContent+=`
+body #soloRoot{background:#12111a;color:#faf9f4;font-family:system-ui,sans-serif}
+#soloRoot .solo-wrap{max-width:560px}
+#soloRoot .solo-logo{font:italic 1000 21px/1 system-ui;letter-spacing:-1.6px}
+#soloRoot .solo-back,#soloRoot .solo-vibrate,#soloRoot .solo-pill,#soloRoot .solo-option,#soloRoot .solo-crown-info,#soloRoot .solo-secondary.solo-cta{background:#2b2939!important;border:1px solid #49465b!important;color:#faf9f4!important;box-shadow:none!important;border-radius:11px}
+#soloRoot .solo-panel:not(.solo-special-panel):not(.solo-hard-panel):not(.solo-intruder-panel):not(.solo-rescue-panel),#soloRoot .solo-hud,#soloRoot .solo-stat{background:#201f2b!important;border-color:#403d50!important;box-shadow:none!important}
+#soloRoot .solo-stat:first-child b,#soloRoot .solo-kicker,#soloRoot .ts-finish>strong{color:#ddff58!important}
+#soloRoot .solo-stat:last-child b{color:#ff94c7!important}
+#soloRoot .solo-progress-track span,#soloRoot .solo-time #soloBar{background:#ddff58}
+#soloRoot .solo-wheel-action,#soloRoot .solo-cta:not(.solo-secondary):not(.ts-risk){background:#ddff58!important;color:#12111a!important;text-shadow:none!important;border:0!important;box-shadow:none!important;font-weight:900}
+#soloRoot .solo-wheel-action{box-shadow:0 0 0 5px #12111a!important}
+#soloRoot .solo-wheel-action *{color:#12111a!important;text-shadow:none}
+#soloRoot .solo-field,#soloRoot .solo-select{background:#17161f;color:white;border:1px solid #645f79;border-radius:11px;font-size:16px}
+#soloRoot .solo-question{letter-spacing:-.025em;text-wrap:pretty}
+#soloRoot .solo-note,#soloRoot .solo-stat small{color:#c3bfd3}
+.ts-solo-home{padding:10px 4px 30px}
+#soloRoot .ts-solo-home .solo-kicker{text-align:left;letter-spacing:.15em;font-size:11px}
+.ts-solo-home h2{font:italic 1000 clamp(34px,10vw,52px)/1 system-ui;letter-spacing:-.065em;margin:6px 0 20px}
+.ts-mode{display:grid;grid-template-columns:42px 1fr auto;align-items:center;text-align:left;gap:12px;width:100%;margin-bottom:9px;padding:clamp(12px,2.2svh,21px) 14px;background:#201f2b;border-radius:16px;color:#faf9f4;border:1px solid #383646}
+.ts-mode[aria-pressed=true]{background:#613fdc;border-color:#a193ff}
+.ts-mode i{font:italic 1000 26px/1 system-ui;color:#ff94c7;letter-spacing:-2px;text-align:center}
+.ts-mode[aria-pressed=true] i{color:#ddff58}
+.ts-mode b{display:block;font-size:clamp(16px,4.7vw,21px);letter-spacing:-.04em}
+.ts-mode small,.ts-cats small{display:block;font-size:12px;line-height:1.28;margin-top:4px;color:#c9c6d9}
+.ts-mode[aria-pressed=true] small{color:white}
+.ts-mode em{font:700 12px system-ui;white-space:nowrap}
+.ts-personal{display:flex;justify-content:space-between;margin:16px 0;border-block:1px solid #403d50;padding:12px 0;color:#c9c6d9;font-size:12px}
+.ts-personal b{display:block;color:white;font-size:20px;font-variant-numeric:tabular-nums}
+.ts-solo-home label,.ts-solo-home details{font-size:14px;color:#c9c6d9;line-height:1.5}
+.ts-solo-home summary{padding:15px 0;cursor:pointer}
+#soloRoot .ts-solo-home .solo-select{width:100%;margin-top:5px}
+#soloRoot .ts-solo-home .solo-cta{margin-top:14px;border-radius:12px}
+#soloRoot .ts-bank{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;flex:none}
+.ts-bank small{grid-column:1/-1;color:#e0dcef;text-align:center;font-size:12px}
+#soloRoot.solo-live .ts-bank button.solo-cta{padding:10px 3px!important;font-size:14px!important;margin:0!important;min-height:44px!important;border-radius:10px!important}
+#soloRoot .ts-bank .ts-risk{background:#6744ed!important;color:white!important;border:0;box-shadow:none}
+#soloRoot.solo-live .solo-result-panel,#soloRoot.solo-live .ts-pick{overflow-y:auto!important;overscroll-behavior:contain}
+.ts-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ts-cats button{background:#15141e;color:white;font-size:16px;font-weight:800;border-top:4px solid var(--accent);border-radius:11px;min-height:clamp(63px,11svh,100px)}
+.ts-cats button:disabled{opacity:.42}
+#soloRoot .ts-finish>strong{text-align:center;font:italic 1000 34px system-ui;letter-spacing:-1px}
+@media(max-width:370px){.ts-mode{grid-template-columns:30px 1fr auto;gap:8px;padding:10px}.ts-mode i{font-size:21px}#soloRoot .solo-logo{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.ts-mode:active,.ts-cats button:active{transform:scale(.97)}.ts-mode{transition:background .18s,transform .15s}}
+`;
 document.head.appendChild(css);
 let state = null, tick = 0, spinning = false, wheelRotation = 0, mediaTicket = 0, chosenMode = 'classic', chosenLevel = 'both';
 const HAPTIC_KEY='triviaSeisSoloHaptics';
@@ -850,7 +894,7 @@ function screen(content){
  const supported=typeof navigator.vibrate==='function';
  const hapticButton='<button class="solo-vibrate" type="button" data-solo="haptics" aria-pressed="'+(hapticsOn?'true':'false')+'" title="'+(supported?'Activar o desactivar la vibración':'Este navegador no permite vibración')+'" '+(supported?'':'disabled')+'>'+(supported?(hapticsOn?'📳':'🔕'):'🔕')+' <span>Vibración</span></button>';
  root.classList.toggle('solo-live',!!state);
- root.innerHTML='<div class="solo-wrap"><div class="solo-top"><div class="solo-logo">🎯 TRIVIA·SEIS <span class="solo-small">EN SOLITARIO</span></div>'+hapticButton+'<button class="solo-back" data-solo="close" type="button">'+(state?'Salir y borrar':'Salir')+'</button></div>'+content+'</div>';
+ root.innerHTML='<div class="solo-wrap"><div class="solo-top"><div class="solo-logo">TRIVIA<span style="color:#ddff58">SEIS</span></div>'+hapticButton+'<button class="solo-back" data-solo="close" type="button">'+(state?'Salir y borrar':'Salir')+'</button></div>'+content+'</div>';
  syncSoloViewport();
 }
 function actionButton(cmd,title,cl='solo-cta'){return '<button class="'+cl+'" data-solo="'+cmd+'">'+title+'</button>'}
@@ -893,14 +937,14 @@ function summary(){
  const shieldPulse=shieldsDelta<0?'solo-shield-use':shieldsDelta>0?'solo-shield-gain':'';
  const stats='<div class="solo-stats"><div class="solo-stat"><b>'+state.points+'</b><small>PUNTOS</small></div>'+
   '<div class="solo-stat '+lifePulse+'"><b class="solo-hearts'+(maxLives>=6?' solo-hearts-six':maxLives>=5?' solo-hearts-five':' solo-hearts-few')+'" aria-label="'+state.lives+' vidas restantes">'+hearts+'</b><small>VIDAS</small></div>'+
-  '<div class="solo-stat"><b>🔥 '+state.streak+'</b><small>RACHA</small></div></div>';
+  '<div class="solo-stat"><b>'+state.streak+'</b><small>RACHA</small></div></div>';
  // Las categorías no ocupan espacio en el marcador individual; Conquista las consulta bajo demanda.
  const inventory='<div class="solo-inventory"><span class="solo-shield-stat '+shieldPulse+'" data-solo-stat="shields" aria-label="'+state.shields+' escudos disponibles">🛡️ '+state.shields+' escudos</span>'+
   (state.mode==='classic'?'<button class="solo-crown-info" type="button" data-solo="crownInfo" aria-label="Consultar el progreso de las seis coronas">👑 '+state.stars+'/6 coronas · Ver progreso</button>':'')+
-  '<span>✅ '+state.correct+' aciertos'+(state.mode==='sprint'?' / '+state.goal:'')+'</span></div>';
+  '<span>'+state.correct+(state.mode==='sprint'?' avances':' aciertos')+(state.mode==='sprint'?' / '+state.goal:'')+'</span></div>';
  const value=state.mode==='classic'?state.pips.reduce((a,n)=>a+n,0):state.mode==='survival'?state.correct:Math.min(state.goal,state.correct);
  const goal=state.mode==='classic'?18:state.mode==='survival'?Math.max(10,Math.ceil((state.correct+1)/10)*10):state.goal;
- const prog='<div class="solo-progress" role="group" aria-label="Progreso de la partida"><div class="solo-progress-label"><span>'+(state.mode==='classic'?'👑 CONQUISTA':'⚡ DESAFÍO')+'</span><strong>'+value+' / '+goal+'</strong></div><div class="solo-progress-track" role="progressbar" aria-valuenow="'+value+'" aria-valuemin="0" aria-valuemax="'+goal+'"><span style="width:'+(value/goal*100)+'%"></span></div><div class="solo-progress-foot">'+(state.mode==='classic'?state.stars+' de 6 coronas completadas':state.mode==='survival'?state.asked+' preguntas resistidas':Math.max(0,state.goal-state.correct)+' aciertos para completar el desafío')+'</div></div>';
+ const prog='<div class="solo-progress" role="group" aria-label="Progreso de la partida"><div class="solo-progress-label"><span>'+(state.mode==='classic'?'CONQUISTA':state.mode==='survival'?'SUPERVIVENCIA':'DESAFÍO 15')+'</span><strong>'+value+' / '+goal+'</strong></div><div class="solo-progress-track" role="progressbar" aria-valuenow="'+value+'" aria-valuemin="0" aria-valuemax="'+goal+'"><span style="width:'+(value/goal*100)+'%"></span></div><div class="solo-progress-foot">'+(state.mode==='classic'?state.stars+' de 6 coronas completadas':state.mode==='survival'?state.asked+' preguntas resistidas':Math.max(0,state.goal-state.correct)+' avances para completar el desafío')+'</div></div>';
  const crownTip=state.mode==='classic'&&state.stage==='wheel'?'<div class="solo-crown-tip">👑 Completa 3 avances en cada categoría para ganar su corona. Consigue las 6.</div>':'';
  return '<div class="solo-hud'+(compact?' compact':'')+'">'+stats+prog+inventory+crownTip+(state.medals?.length?'<div class="solo-inventory">🏅 '+state.medals.length+' logros conseguidos</div>':'')+'</div>';
 }
@@ -929,17 +973,60 @@ function paintWheel(angle){
   badge.style.top=(50+30*Math.sin(a))+'%';
  });
 }
+function soloWon(){
+ return state.mode==='classic'?state.pips.every(n=>n===3):state.mode==='sprint'&&state.correct>=state.goal;
+}
+function collectPot(){
+ const prize=state.pot||0;
+ state.points+=prize;
+ state.banked=(state.banked||0)+prize;
+ state.pot=0;
+ return prize;
+}
+function settlePot(correct){
+ if(!correct){
+  if(state.pot)state.lastMessage+=' Pierdes el bote de '+state.pot+' puntos.';
+  state.pot=0;
+  return;
+ }
+ state.pot=state.pot===250?500:state.pot===100?250:100;
+ if(state.pot===500||soloWon()){
+  const prize=collectPot();
+  state.lastMessage+=' Bote cobrado · +'+prize+' pts.';
+  if(prize===500&&!soloWon()){
+   state.pickPass=true;
+   state.lastMessage+=' Elige la próxima categoría.';
+  }
+ }
+}
+function resultActions(){
+ if(!state.pot||!state.lastCorrect)return actionButton('next',!state.lives?'Terminar partida →':soloWon()?'Ver resultado →':'Continuar →');
+ return '<div class="ts-bank"><small>Bote · Si fallas la siguiente, lo pierdes</small>'+
+ actionButton('bank','Cobrar +'+state.pot,'solo-cta')+actionButton('next','Ir a por '+(state.pot===100?250:500),'solo-cta ts-risk')+'</div>';
+}
+function pickMenu(){
+ return '<div class="solo-panel solo-game-panel ts-pick"><div class="solo-kicker">BOTE COMPLETO · +500</div><h2>Tu próxima categoría</h2><div class="ts-cats">'+names.map((name,i)=>{
+  const done=state.mode==='classic'&&state.pips[i]===3;
+  return '<button data-solo="selectCat" data-cat="'+i+'" style="--accent:'+colors[i]+'" '+(done?'disabled':'')+'>'+name+'<small>'+(done?'Completada':state.mode==='classic'?state.pips[i]+'/3 avances':'Elegir →')+'</small></button>';
+ }).join('')+'</div>'+actionButton('keepSpin','Prefiero girar la ruleta','solo-cta solo-secondary')+'</div>';
+}
 function render(){
  if(root.hidden)return;
  stopTimer();
+ if(state?.stage==='wheel'&&!state.pickPass)state.picked=false;
  if(!state){
   const record=soloRecords()[chosenMode]||{};
-  screen('<div class="solo-panel solo-game-panel"><div class="solo-kicker">UN JUGADOR · SIN FIREBASE</div><h2>Tu ruleta. Tu desafío.</h2><div class="solo-choices"><button class="solo-choice '+(chosenMode==='classic'?'active':'')+'" data-solo="classic"><b>👑 Conquista</b><small>Tres avances por categoría dan una corona. Consigue las seis. Seis vidas.</small></button><button class="solo-choice '+(chosenMode==='sprint'?'active':'')+'" data-solo="sprint"><b>⚡ Desafío 15</b><small>Consigue 15 aciertos con cinco vidas y opciones de recuperación.</small></button><button class="solo-choice '+(chosenMode==='survival'?'active':'')+'" data-solo="survival"><b>💀 Supervivencia</b><small>Cuatro vidas. Juega hasta fallar y supera tu récord.</small></button></div><label class="solo-note" style="display:block;margin-top:17px">Dificultad</label><select id="soloDifficulty" class="solo-select"><option value="both">Media y difícil</option><option value="media">Media</option><option value="dificil">Difícil</option></select>'+(record.plays?'<p class="solo-note" style="margin:12px 0 4px">🏆 Récord de este modo: <b>'+Number(record.points||0)+' puntos</b> · 🔥 Mejor racha: <b>'+Number(record.streak||0)+'</b> · Partidas: '+Number(record.plays||0)+'</p>':'')+actionButton('start','EMPEZAR →')+'<p class="solo-note">❤️ Recuperar vida: 1000 puntos. 🔄 Dos cambios gratis; después, cambiar cuesta 500 puntos. El rescate final también está disponible. El progreso queda guardado.</p><div class="solo-haptics-help" id="soloHapticsMessage">'+(typeof navigator.vibrate==='function'?(hapticsOn?'La vibración está activada.':'La vibración está desactivada.')+' <button type="button" data-solo="testHaptics" '+(hapticsOn?'':'disabled')+'>Probar vibración</button>':'Tu navegador no admite vibración. En Chrome para Android suele estar disponible.')+'</div></div>');
+  const modes=[['classic','Conquista','Completa las seis categorías','6 vidas','Ⅵ'],['sprint','Desafío 15','Suma 15 avances. Tres seguidas dan dos extra','5 vidas','15'],['survival','Supervivencia','Aguanta y supera tu récord','4 vidas','∞']];
+  const choices=modes.map(([id,title,desc,lives,mark])=>'<button type="button" class="ts-mode" aria-pressed="'+(id===chosenMode)+'" data-solo="'+id+'"><i>'+mark+'</i><span><b>'+title+'</b><small>'+desc+'</small></span><em>'+lives+'</em></button>').join('');
+  screen('<div class="ts-solo-home"><div class="solo-kicker">INDIVIDUAL</div><h2>Elige tu reto</h2>'+choices+
+   '<div class="ts-personal"><span>Récord <b>'+Number(record.points||0).toLocaleString('es-ES')+'</b></span><span>Mejor racha <b>'+Number(record.streak||0)+'</b></span><span>Partidas <b>'+Number(record.plays||0)+'</b></span></div>'+
+   '<label for="soloDifficulty">Dificultad</label><select id="soloDifficulty" class="solo-select"><option value="both">Media y difícil</option><option value="media">Media</option><option value="dificil">Difícil</option></select>'+
+   actionButton('start','Jugar →')+'<details><summary>Bote, vidas y ayudas</summary><p>Cobra 100 puntos tras acertar o juega por 250 y después por 500. Un fallo vacía el bote. Al llegar a 500 cobras automáticamente y eliges categoría si sigues jugando.</p><p>Cada tres aciertos recuperas una vida si te falta alguna. Puedes comprar otra por 1.000 puntos. Los dos primeros cambios son gratis y los siguientes cuestan 500. Cada pista descuenta 50 del premio.</p><div id="soloHapticsMessage">'+(typeof navigator.vibrate==='function'?'<button data-solo="testHaptics" '+(hapticsOn?'':'disabled')+'>Probar vibración</button>':'Vibración no disponible.')+'</div></details></div>');
   const selector=root.querySelector('#soloDifficulty');if(selector)selector.value=chosenLevel;return;
  }
  let main=summary();
- if(state.stage==='wheel'){
-  main+='<div class="solo-panel solo-game-panel solo-wheel-panel"><div class="solo-kicker">'+(state.mode==='classic'?'CONQUISTA LAS SEIS CORONAS':state.mode==='survival'?'SUPERVIVENCIA · SIN LÍMITE':'DESAFÍO DE 15 ACIERTOS')+'</div><h2>Gira la ruleta</h2><div class="solo-wheel-wrap"><div class="solo-pointer"></div><div id="soloDisc" class="solo-disc">'+wheelSvg()+'</div>'+wheelIconsHtml()+'<button class="solo-wheel-center solo-wheel-action" data-solo="spin" type="button" aria-label="Girar la ruleta"><span aria-hidden="true">↻</span><b>GIRAR</b></button></div><div id="soloSpinStatus" class="solo-spin-status" aria-live="polite">Pulsa GIRAR para descubrir tu próxima categoría</div>'+soloHealActions()+'<p class="solo-note">🔥 3 seguidas = +2 aciertos extra · ❤️ Vida cada 3 aciertos</p></div>';
+ if(state.stage==='wheel'&&state.pickPass){main+=pickMenu()}else if(state.stage==='wheel'){
+  main+='<div class="solo-panel solo-game-panel solo-wheel-panel"><div class="solo-kicker">'+(state.mode==='classic'?'CONQUISTA LAS SEIS CORONAS':state.mode==='survival'?'SUPERVIVENCIA · SIN LÍMITE':'DESAFÍO DE 15 AVANCES')+'</div><h2>Gira la ruleta</h2><div class="solo-wheel-wrap"><div class="solo-pointer"></div><div id="soloDisc" class="solo-disc">'+wheelSvg()+'</div>'+wheelIconsHtml()+'<button class="solo-wheel-center solo-wheel-action" data-solo="spin" type="button" aria-label="Girar la ruleta"><span aria-hidden="true">↻</span><b>GIRAR</b></button></div><div id="soloSpinStatus" class="solo-spin-status" aria-live="polite">'+(state.pot?'Bote en juego · '+state.pot+' → '+(state.pot===100?250:500)+' pts':'Gira para descubrir la categoría')+'</div>'+soloHealActions()+'<p class="solo-note">Cada tres aciertos recuperas una vida si te falta alguna.</p></div>';
  }else if(state.stage==='checkpoint'){
   main+=soloCheckpointHtml();
  }else if(state.stage==='offer'){
@@ -949,7 +1036,7 @@ function render(){
  }else if(state.stage==='question'){
   const q=playerQuestion(); if(!q){state.stage='wheel';save();render();return}
   let seconds=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));
-  main+='<div class="solo-panel solo-game-panel solo-question-panel'+(q[8]?.surprise?' solo-special-panel':q[8]?.variant==='intruso'||q[8]?.variant==='asociacion-falsa'?' solo-intruder-panel':q[1]==='dificil'?' solo-hard-panel':state.rescueActive?' solo-rescue-panel':'')+'">'+(state.rescueActive?'<div class="solo-rescue-heading">🆘 PREGUNTA DE RESCATE · +2 VIDAS</div>':q[8]?.surprise?'<div class="solo-surprise-heading">🎁 SORPRESA <span>500 PUNTOS · AVANCE DOBLE</span></div>':'<div class="solo-tag" style="color:'+colors[state.cat]+'">'+icons[state.cat]+' '+names[state.cat].toUpperCase()+' · '+(q[1]==='dificil'?'DIFÍCIL':'MEDIA')+(state.risk?' · ⚡ RETO':'')+(state.bomb?' · 💣 BONUS +200':'')+(q[8]?.mythology?' · 🏺 MITOLOGÍA':'')+'</div>')+'<div class="solo-kicker" id="soloCountdown">⏳ '+seconds+' SEGUNDOS</div><div class="solo-time"><div id="soloBar" style="width:'+Math.max(0,seconds/state.seconds*100)+'%"></div></div><div class="solo-question">'+htmlEscape(q[2])+'</div>'+(state.options?.length===4?'<div class="solo-quiz-type">'+(q[8]?.special_choice?((q[8]?.variant==='intruso'||q[8]?.variant==='asociacion-falsa')?'🚫 ENCUENTRA EL INTRUSO':'🎯 PREGUNTA ESPECIAL · 4 OPCIONES'):'🎯 RONDA ESPECIAL · 4 OPCIONES')+'</div>':'')+'<div id="soloMedia"></div>'+(state.options?.length===4?'<div class="solo-options">'+state.options.map((answer,i)=>'<button class="solo-option" type="button" data-solo="option" data-idx="'+i+'" '+(state.hiddenChoices?.includes(i)?'disabled':'')+'>'+htmlEscape(answer)+'</button>').join('')+'</div>':'<form id="soloAnswerForm"><input class="solo-field" id="soloAnswer" autocomplete="off" maxlength="120" placeholder="Escribe tu respuesta" required>'+actionButton('submit','COMPROBAR ✓')+'</form>')+'<div class="solo-powers"><button class="solo-pill" data-solo="hint" '+(!canUseSoloHint()?'disabled':'')+'>'+(state.options?.length===4?'💡 50:50':'💡 Pista')+' (−50 pts) · '+state.aids.hint+'</button><button class="solo-pill" data-solo="swap" '+(state.aids.swap>0||state.points>=500?'':'disabled')+' title="'+(state.aids.swap>0?'Usar cambio gratuito':'Cambiar de pregunta: cuesta 500 puntos')+'">'+(state.aids.swap>0?'🔄 Cambiar · '+state.aids.swap:'🔄 Cambiar · 500 pts')+'</button><button class="solo-pill" data-solo="shield" '+(state.aids.shield===0||state.shields>=2?'disabled':'')+'>🛡️ Escudo · '+state.aids.shield+'</button></div><p class="solo-note" id="soloHint">'+htmlEscape(soloHintText())+'</p>'+soloSprintMilestone()+'</div>';
+  main+='<div class="solo-panel solo-game-panel solo-question-panel'+(q[8]?.surprise?' solo-special-panel':q[8]?.variant==='intruso'||q[8]?.variant==='asociacion-falsa'?' solo-intruder-panel':q[1]==='dificil'?' solo-hard-panel':state.rescueActive?' solo-rescue-panel':'')+'">'+(state.rescueActive?'<div class="solo-rescue-heading">🆘 PREGUNTA DE RESCATE · +2 VIDAS</div>':q[8]?.surprise?'<div class="solo-surprise-heading">🎁 SORPRESA <span>500 PUNTOS · AVANCE DOBLE</span></div>':'<div class="solo-tag" style="color:'+colors[state.cat]+'">'+names[state.cat].toUpperCase()+' · '+(q[1]==='dificil'?'DIFÍCIL':'MEDIA')+(state.risk?' · ⚡ RETO':'')+(state.pot?' · BOTE '+state.pot:'')+(state.bomb?' · 💣 BONUS +200':'')+(q[8]?.mythology?' · 🏺 MITOLOGÍA':'')+'</div>')+'<div class="solo-kicker" id="soloCountdown">⏳ '+seconds+' SEGUNDOS</div><div class="solo-time"><div id="soloBar" style="width:'+Math.max(0,seconds/state.seconds*100)+'%"></div></div><div class="solo-question">'+htmlEscape(q[2])+'</div>'+(state.options?.length===4?'<div class="solo-quiz-type">'+(q[8]?.special_choice?((q[8]?.variant==='intruso'||q[8]?.variant==='asociacion-falsa')?'🚫 ENCUENTRA EL INTRUSO':'🎯 PREGUNTA ESPECIAL · 4 OPCIONES'):'🎯 RONDA ESPECIAL · 4 OPCIONES')+'</div>':'')+'<div id="soloMedia"></div>'+(state.options?.length===4?'<div class="solo-options">'+state.options.map((answer,i)=>'<button class="solo-option" type="button" data-solo="option" data-idx="'+i+'" '+(state.hiddenChoices?.includes(i)?'disabled':'')+'>'+htmlEscape(answer)+'</button>').join('')+'</div>':'<form id="soloAnswerForm"><input class="solo-field" id="soloAnswer" autocomplete="off" maxlength="120" placeholder="Escribe tu respuesta" required>'+actionButton('submit','Responder →')+'</form>')+'<div class="solo-powers"><button class="solo-pill" data-solo="hint" '+(!canUseSoloHint()?'disabled':'')+'>'+(state.options?.length===4?'💡 50:50':'💡 Pista')+' (−50 pts) · '+state.aids.hint+'</button><button class="solo-pill" data-solo="swap" '+(state.aids.swap>0||state.points>=500?'':'disabled')+' title="'+(state.aids.swap>0?'Usar cambio gratuito':'Cambiar de pregunta: cuesta 500 puntos')+'">'+(state.aids.swap>0?'🔄 Cambiar · '+state.aids.swap:'🔄 Cambiar · 500 pts')+'</button><button class="solo-pill" data-solo="shield" '+(state.aids.shield===0||state.shields>=2?'disabled':'')+'>🛡️ Escudo · '+state.aids.shield+'</button></div><p class="solo-note" id="soloHint">'+htmlEscape(soloHintText())+'</p>'+soloSprintMilestone()+'</div>';
  }else if(state.stage==='result'){
   const entered=String(state.lastUserAnswer??'').trim();
   const own=entered?htmlEscape(entered):'<span class="solo-empty">'+(state.lastExpired?'Sin responder (tiempo agotado)':'Sin respuesta')+'</span>';
@@ -960,11 +1047,11 @@ function render(){
     '<div class="solo-answer-row correct"><span class="solo-answer-label">Respuesta correcta</span><strong class="solo-answer-value">'+htmlEscape(state.lastAnswer)+'</strong></div></div>'+
     (state.lastCorrect&&state.lastHintPenalty?'<div class="solo-hint-cost">💡 Pistas utilizadas: −'+state.lastHintPenalty+' puntos de esta respuesta</div>':'')+
     (events?'<div class="solo-effect-log" aria-label="Cambios de vidas, escudos y coronas">'+events+'</div>':'')+
-    '<p class="solo-note">'+htmlEscape(state.lastMessage)+'</p>'+soloRescueActions()+soloHealActions()+actionButton('next',state.lives===0?'TERMINAR PARTIDA →':'CONTINUAR →')+'</div>';
+    '<p class="solo-note">'+htmlEscape(state.lastMessage)+'</p>'+soloRescueActions()+soloHealActions()+resultActions()+'</div>';
  }else if(state.stage==='finished'){
-  main+='<div class="solo-panel solo-game-panel solo-result-panel"><div class="solo-kicker">🏆 FIN DEL RETO</div><h2>'+htmlEscape(state.endReason||'Partida terminada')+'</h2><p class="solo-note">Has conseguido <b>'+state.points+' puntos</b> con '+Number(state.realCorrect??state.correct)+' preguntas acertadas y '+state.correct+' avances en '+state.asked+' preguntas. Máxima racha: '+state.bestStreak+'. '+(state.mode==='classic'?'Coronas: '+state.stars+'/6. ':'')+'Logros: '+(state.medals?.length||0)+'. Récord del modo: '+Number(soloRecords()[state.mode]?.points||0)+' puntos.</p>'+actionButton('again','VOLVER A JUGAR ↻')+'</div>';
+  main+='<div class="solo-panel solo-game-panel solo-result-panel ts-finish"><div class="solo-kicker">'+(state.newRecord?'NUEVO RÉCORD':'FIN DE PARTIDA')+'</div><h2>'+htmlEscape(state.endReason||'Partida terminada')+'</h2><strong>'+state.points.toLocaleString('es-ES')+' pts</strong><p class="solo-note">'+Number(state.realCorrect??state.correct)+' de '+state.asked+' respuestas correctas · Mejor racha '+state.bestStreak+'<br>Ganado en botes · '+(state.banked||0)+' pts<br>Récord del modo · '+Number(soloRecords()[state.mode]?.points||0)+' pts</p>'+actionButton('again','Repetir reto ↻')+actionButton('modes','Cambiar de modo','solo-cta solo-secondary')+'</div>';
  }
- screen(main);if(state.stage==='wheel')paintWheel(wheelRotation);if(state.stage==='question'){loadPhoto();startTimer()}
+ screen(main);if(state.stage==='wheel'&&!state.pickPass)paintWheel(wheelRotation);if(state.stage==='question'){loadPhoto();startTimer()}
 }
 // Historial persistente: una partida nueva no debe reciclar preguntas que el jugador ya ha visto.
 // En Cine, distintas formulaciones sobre la misma película se consideran el mismo tema.
@@ -1018,7 +1105,7 @@ function startQuestion(){
  const fresh=pool.filter(i=>!soloQuestionHistory.has(soloQuestionTopic(BANK[i])));
  if(fresh.length)pool=fresh;
  const specials=pool.filter(i=>BANK[i]?.[8]?.special_choice);
- const surpriseId=!state.risk&&!state.rescueActive?(window.TRIVIA_SURPRISE_PICK?.(state.used,!!state.surpriseSeen)??-1):-1;
+ const surpriseId=!state.picked&&!state.risk&&!state.rescueActive?(window.TRIVIA_SURPRISE_PICK?.(state.used,!!state.surpriseSeen)??-1):-1;
  const regular=pool.filter(i=>!BANK[i]?.[8]?.special_choice);
  const take=a=>a[Math.floor(Math.random()*a.length)];
  const showSpecial=specials.length>0&&(!regular.length||Math.random()<.12);
@@ -1032,7 +1119,7 @@ function startQuestion(){
  save();render();
 }
 function spin(){
- if(spinning||!state||state.stage!=='wheel')return;
+ if(state?.pickPass||spinning||!state||state.stage!=='wheel')return;
  const available=byCat.map((_,i)=>i).filter(i=>state.mode!=='classic'||state.pips[i]<3);
  if(!available.length){end('Has conquistado los seis quesitos');return}
  cancelWheelAnimation();
@@ -1044,7 +1131,7 @@ function spin(){
  const target=(360-(selected+0.5)*60+360)%360;
  const offset=(target-current+360)%360;
  const finishAngle=startAngle+(4+Math.floor(Math.random()*2))*360+offset;
- const duration=2800;
+ const duration=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?120:2100;
  const btn=root.querySelector('[data-solo="spin"]');
  const status=root.querySelector('#soloSpinStatus');
  if(btn){btn.disabled=true;btn.textContent='GIRANDO…'}
@@ -1160,6 +1247,7 @@ function grade(answer,expired=false){
     (state.lives===0?' No te quedan vidas.':' Te quedan '+state.lives+' vida'+(state.lives===1?'':'s')+'.');
   }
  }
+ settlePot(correct);state.picked=false;
  state.lastWasRescue=!!state.rescueActive;
  state.rescueActive=false;
  state.flashActive=false;
@@ -1189,13 +1277,13 @@ function grade(answer,expired=false){
   else window.TRIVIA_FX.show('wrong','✕',expired?'TIEMPO AGOTADO':'RESPUESTA INCORRECTA','Inténtalo en la siguiente');
  }
 }
-function end(message){stopTimer();state.endReason=message;state.stage='finished';saveSoloRecord();save();render();soloVibrate(state.lives&&state.mode==='classic'&&state.stars===6?'win':'gameover');window.TRIVIA_FX?.show(state.lives&&state.mode==='classic'&&state.stars===6?'win':'end',state.lives&&state.mode==='classic'&&state.stars===6?'🏆':'🏁',state.lives&&state.mode==='classic'&&state.stars===6?'¡LOS SEIS QUESITOS!':'PARTIDA TERMINADA',message)}
+function end(message){stopTimer();state.endReason=message;state.stage='finished';state.newRecord=state.points>Number(soloRecords()[state.mode]?.points||0);saveSoloRecord();save();render();soloVibrate(state.lives&&state.mode==='classic'&&state.stars===6?'win':'gameover');window.TRIVIA_FX?.show(state.lives&&state.mode==='classic'&&state.stars===6?'win':'end',state.lives&&state.mode==='classic'&&state.stars===6?'🏆':'🏁',state.lives&&state.mode==='classic'&&state.stars===6?'¡LOS SEIS QUESITOS!':'PARTIDA TERMINADA',message)}
 function advance(){
  if(!state||state.stage!=='result')return;
  window.TRIVIA_FX?.cancel?.();
  if(!state.lives){end('Te has quedado sin vidas');return}
  if(state.mode==='classic'&&state.pips.every(n=>n===3)){end('¡Has conseguido los seis quesitos!');return}
- if(state.mode==='sprint'&&state.correct>=state.goal){end('¡Has conseguido 15 aciertos!');return}
+ if(state.mode==='sprint'&&state.correct>=state.goal){end('¡Has conseguido 15 avances!');return}
  const checkpoint=soloPendingCheckpoint();
  if(checkpoint){state.checkpoint=checkpoint;state.stage='checkpoint';save();render();return}
  state.stage='wheel';save();render();
@@ -1257,7 +1345,7 @@ root.addEventListener('click',e=>{
   if(info)info.textContent=ok?'Vibración solicitada. Si no la notas, revisa los ajustes de respuesta táctil del móvil.':'Este navegador o dispositivo ha rechazado la vibración.';
   return;
  }
- if(cmd==='classic'||cmd==='sprint'||cmd==='survival'){chosenMode=cmd;render();return}
+ if(cmd==='classic'||cmd==='sprint'||cmd==='survival'){chosenLevel=root.querySelector('#soloDifficulty')?.value||chosenLevel;chosenMode=cmd;render();return}
  if(cmd==='crownInfo'){
   if(state.mode!=='classic')return;
   const current=root.querySelector('#soloCrownDetails');
@@ -1275,7 +1363,18 @@ root.addEventListener('click',e=>{
   state={v:2,mode:chosenMode,diff:chosenLevel,points:0,lives:soloMaxLives(chosenMode),streak:0,bestStreak:0,shields:0,aids:{hint:3,swap:2,shield:1},correct:0,realCorrect:0,bonusCorrect:0,asked:0,goal:15,stars:0,pips:[0,0,0,0,0,0],used:[],surpriseSeen:false,rescueUsed:false,rescueActive:false,checkpointsClaimed:[],checkpoint:0,offerKind:'risk',flashActive:false,stage:'wheel',risk:false,bomb:false,medals:[],cat:0,qid:-1};
   save();render();return;
  }
- if(!state)return;
+ if(!state)return; 
+ if(cmd==='modes'&&state.stage==='finished'){resetSave();state=null;render();return}
+ if(cmd==='bank'&&state.stage==='result'&&state.lastCorrect&&state.pot){collectPot();soloVibrate('tap');advance();return}
+ if(state.stage==='wheel'&&state.pickPass&&!spinning){
+  if(cmd==='keepSpin'){state.pickPass=false;save();render();return}
+  if(cmd==='selectCat'){
+   const cat=Number(btn.dataset.cat);
+   if(!Number.isInteger(cat)||cat<0||cat>5||(state.mode==='classic'&&state.pips[cat]>=3))return;
+   state.cat=cat;state.pickPass=false;state.picked=true;state.bomb=false;state.flashActive=false;state.risk=false;
+   soloVibrate('tap');startQuestion();return;
+  }
+ }
  if(cmd==='heal'&&['wheel','result'].includes(state.stage)&&!spinning&&state.points>=SOLO_HEAL_COST&&state.lives<soloMaxLives()&&!(state.stage==='result'&&state.lastWasRescue&&state.lives===0)){
   const prev=state.lives;
   state.points-=SOLO_HEAL_COST;
