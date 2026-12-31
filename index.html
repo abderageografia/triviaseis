@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090f22"><title>TRIVIA·SEIS · Duelo de ruletas</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12111a"><title>TRIVIA·SEIS · Duelo de ruletas</title>
 <style>
 :root{color-scheme:dark;--bg:#080d1b;--panel:#171f38;--line:#354361;--ink:#f6f8ff;--muted:#b1bed9;--gold:#ffd775;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse 85% 45% at 50% -5%,#293763 0%,#111a32 55%,#080d1b 100%);color:var(--ink);overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#e8efff49 .7px,transparent .7px);background-size:27px 29px;mask-image:linear-gradient(to bottom,#0004,transparent 70%)}button,input,select{font:inherit}button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd775;outline-offset:3px}button:disabled{opacity:.46;cursor:default}.app{width:min(100%,580px);margin:auto;padding:14px 15px calc(28px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 19px}header h1{font-size:22px;letter-spacing:1.7px;font-weight:1000;margin:0}.yellow{color:#ffd775}header .topbtn{font-size:12px;border:1px solid #45577c;border-radius:11px;padding:9px 12px;background:#1a2643;color:#e5eefe;font-weight:700}
 #exitLocal{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:90;background:#4d253a;border:1px solid #f49db2;color:#fff;padding:11px 12px;border-radius:13px;font-size:12px;font-weight:900;box-shadow:0 4px 16px #0009}
@@ -707,17 +707,78 @@ header .topbtn{background:#202f54aa;border:1px solid #7890b477;border-radius:14p
 .duel-track{display:flex;gap:3px;margin:9px 0}
 .duel-track i{height:8px;flex:1;border-radius:3px}
 </style>
-</head><body><div class="app"><header><h1>TRIVIA<span class="yellow">·</span>SEIS</h1><button id="newgame" class="topbtn" type="button">↻ Nueva partida</button><button id="exitLocal" type="button" hidden>✕ Salir y borrar</button></header>
+<style id="ts-edition">
+@media(max-width:440px){#onlineRoot .online-toolbar .online-logo small{display:none}#onlineRoot .online-toolbar .online-exit{font-size:11px;padding:8px}}
+:root{--pit:#12111a;--surface:#201f2b;--stroke:#413f50;--volt:#ddff58;--rose:#ff94c7;--fog:#bcbacb;--ink:#faf9f4;--panel:var(--surface);--line:var(--stroke);--muted:var(--fog);--bg:var(--pit)}
+body,#onlineRoot,body #soloRoot{background:var(--pit);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+body:before{display:none}
+.app:has(#setup:not(.hide)){padding:max(15px,env(safe-area-inset-top)) 18px 22px;max-width:560px}
+.app header h1,#onlineRoot .online-logo,#soloRoot .solo-logo{font:italic 1000 23px/1 system-ui;letter-spacing:-1.6px;color:var(--ink);text-shadow:none}
+.app header h1 span,#onlineRoot .online-logo span{color:var(--volt)}
+#onlineRoot .online-logo small{letter-spacing:1px;color:var(--fog)!important;font:700 10px system-ui}
+.app:has(#setup:not(.hide)) header{justify-content:center;padding:clamp(7px,2.5vh,32px) 0}
+.app:has(#setup:not(.hide)) header h1{font-size:clamp(33px,10vw,52px);letter-spacing:-.08em}
+#setup.setup-compact{background:none;box-shadow:none;border:0;padding:0}
+.ts-meta{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--stroke);color:var(--fog);text-transform:uppercase;font:700 11px/1.3 ui-monospace,monospace;letter-spacing:1px}
+#setup .setup-total{background:none;border:0;padding:0;color:inherit;font:inherit}
+.ts-hero{position:relative;isolation:isolate;display:flex;width:100%;flex-direction:column;align-items:flex-start;justify-content:space-between;overflow:hidden;padding:clamp(17px,5vw,28px);background:#6744ed;color:white;border-radius:22px;text-align:left;min-height:clamp(215px,32svh,310px);margin-bottom:14px;gap:14px}
+.ts-wheel{position:absolute;width:60%;right:-10%;top:50%;transform:translateY(-46%) rotate(-12deg);z-index:-1;transition:transform .65s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 7px 0 #3822a0)}
+.ts-over{font:bold 10px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.7px;color:white;background:#3820a6;padding:6px 8px;border-radius:5px}
+.ts-hero strong{font:italic 1000 clamp(35px,11vw,59px)/.91 system-ui;letter-spacing:-.075em;text-transform:uppercase;text-shadow:0 3px #4426be}
+.ts-go{display:flex;align-items:center;gap:16px;background:var(--volt);color:#171420;font-weight:850;font-size:16px;padding:12px 16px;border-radius:11px}
+.ts-go b,.ts-row b{font-size:21px;line-height:1}
+#setup .ts-row{display:flex;align-items:center;gap:16px;list-style:none;width:100%;background:var(--surface);color:var(--ink);border-radius:16px;text-align:left;cursor:pointer;font-size:19px;font-weight:800;letter-spacing:-.6px;padding:clamp(14px,2.3svh,21px) 18px;margin-top:10px}
+.ts-row svg{color:var(--rose);flex:none}.ts-local svg{color:#77e3d5}
+.ts-row b{margin-left:auto}.ts-row small,.ts-hub small{display:block;color:var(--fog);font-size:13px;font-weight:500;letter-spacing:0;margin-top:3px}
+.ts-row::-webkit-details-marker{display:none}.ts-local[open] summary b{transform:rotate(45deg)}
+#setup .setup-more{border-color:var(--stroke)}#setup .setup-more summary{color:var(--fog);padding:5px}
+#setup .field,#onlineRoot .online-field,#soloRoot .solo-field,#soloRoot .solo-select{border:1px solid #605e73;background:#14131d;color:var(--ink);border-radius:11px;box-shadow:none}
+#setup .field:focus,#onlineRoot .online-field:focus{outline:2px solid var(--volt);outline-offset:0}
+#onlineRoot .online-card,#onlineRoot .vs-mode-card,#soloRoot .solo-panel:not(.solo-question-panel),.app #game .pane{background:var(--surface);box-shadow:none;border-color:var(--stroke)}
+#setup #start,#onlineRoot .online-btn:not(.ghost):not(.secondary):not(.danger),#soloRoot .solo-cta:not(.solo-secondary){background:var(--volt);color:var(--pit);box-shadow:none;border:0;border-radius:11px;font-weight:850;text-shadow:none}
+#onlineRoot .online-heading,#onlineRoot .vs-title{font-weight:950;letter-spacing:-.055em;line-height:1.04;color:var(--ink);text-shadow:none}
+#onlineRoot .online-exit,#onlineRoot .online-btn.ghost,#onlineRoot .duel-option,#soloRoot .solo-back{background:#292735;color:var(--ink);border:1px solid var(--stroke);box-shadow:none;border-radius:10px}
+#onlineRoot .ts-hub{padding:5px 0;border:none;background:transparent}
+.ts-hub .online-heading{font-size:clamp(32px,9vw,46px);margin:10px 0 18px}
+.ts-join{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;align-items:center}
+#onlineRoot .ts-join>*{margin:0;height:50px;min-width:0;padding:8px}
+#myRoomCode{text-transform:uppercase;letter-spacing:3px;font-weight:850}
+#onlineRoot .ts-hub .online-btn:not([data-action=join]){display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:18px;padding:16px}
+#onlineRoot .ts-hub button.ts-vs.ts-vs{background:#6744ed;color:white}
+.ts-hub .ts-vs small{color:white}.ts-vs b{font:italic 1000 36px/.95 system-ui;letter-spacing:-4px;color:var(--volt);margin-left:4px}
+#onlineRoot .online-kicker,#onlineRoot .vs-round-badge,#onlineRoot .vs-clock:not(.danger){color:var(--volt);font-variant-numeric:tabular-nums}
+#onlineRoot .vs-scoreboard{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#onlineRoot .vs-player{--team:var(--rose);background:#15141f;border:0;border-top:3px solid var(--team);box-shadow:none;border-radius:10px;text-align:left}
+#onlineRoot .vs-player.self{--team:var(--volt)}
+#onlineRoot .vs-player .vs-points{color:var(--team);letter-spacing:-.045em;font-style:italic}
+#onlineRoot .vs-name{font-weight:750;color:white}
+#onlineRoot .vs-streak{color:var(--fog);font-variant-numeric:tabular-nums}
+.ts-segments{display:flex;gap:3px;margin:6px 0}
+.ts-segments i{flex:1;height:6px;border-radius:2px;background:linear-gradient(to right,var(--cat) var(--fill),#403e50 var(--fill))}
+#onlineRoot.online-keyboard .ts-segments{display:none}
+#onlineRoot .vs-power,#onlineRoot .vs-choice-btn{background:#302d42;border:1px solid #58556b;color:white;box-shadow:none}
+#onlineRoot .vs-power.active,#onlineRoot .vs-choice-letter{background:var(--volt);color:#13121c;border-color:var(--volt)}
+#onlineRoot .vs-answer-dock,#onlineRoot .duel-panel,#onlineRoot .vs-rule{background:#181721;border-color:var(--stroke)}
+#onlineRoot .duel-panel strong{color:var(--volt)}
+#onlineRoot .online-question{letter-spacing:-.027em;line-height:1.2;text-wrap:pretty}
+.ts-rules{margin-top:16px}.ts-rules summary{cursor:pointer;color:var(--fog);font-weight:700;padding:10px 0}
+#onlineRoot .vs-choice-btn:active,#onlineRoot .duel-option:active,#setup .ts-row:active{background:#5033a6}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.ts-hero:hover .ts-wheel{transform:translateY(-46%) rotate(48deg)}#setup .ts-row:hover,#onlineRoot .vs-choice-btn:hover{background:#39364e}}
+@media(max-height:680px){#setup .ts-row{padding:11px 15px}.ts-hero{min-height:190px;gap:9px}.ts-hero strong{font-size:42px}.ts-meta{padding:8px 0}}
+@media(max-width:365px){#onlineRoot .online-logo{font-size:17px}.ts-hero strong{font-size:10.8vw}.ts-go{font-size:14px;gap:7px}.ts-over{font-size:9px}}
+</style>
+</head><body><div class="app"><header><h1>TRIVIA<span>SEIS</span></h1><button id="newgame" class="topbtn" type="button">↻ Nueva partida</button><button id="exitLocal" type="button" hidden>✕ Salir y borrar</button></header>
 <section id="setup" class="pane setup-compact">
-  <div class="setup-brand"><span class="setup-kicker">🎯 DUELO DE TRIVIAL</span><span class="setup-total">6.263 preguntas</span></div>
-  <h2 class="setup-title">¿Quién conseguirá los 6 quesitos?</h2>
-  <div class="two setup-names">
+  <div class="ts-meta"><span>6 categorías</span><span class="setup-total">Banco de preguntas</span></div>
+<button id="onlineLaunch" type="button" class="ts-hero"><svg aria-hidden="true" class="ts-wheel" viewBox="0 0 220 220"><g transform="rotate(-16 110 110)"><path transform="rotate(0 110 110)" fill="#ff7165" d="M114 9A101 101 0 0 1 195 56L151 82A50 50 0 0 0 114 60Z"/><path transform="rotate(60 110 110)" fill="#ff92cf" d="M114 9A101 101 0 0 1 195 56L151 82A50 50 0 0 0 114 60Z"/><path transform="rotate(120 110 110)" fill="#ac93ff" d="M114 9A101 101 0 0 1 195 56L151 82A50 50 0 0 0 114 60Z"/><path transform="rotate(180 110 110)" fill="#659aff" d="M114 9A101 101 0 0 1 195 56L151 82A50 50 0 0 0 114 60Z"/><path transform="rotate(240 110 110)" fill="#50deca" d="M114 9A101 101 0 0 1 195 56L151 82A50 50 0 0 0 114 60Z"/><path transform="rotate(300 110 110)" fill="#dcfc5b" d="M114 9A101 101 0 0 1 195 56L151 82A50 50 0 0 0 114 60Z"/><circle cx="110" cy="110" r="44" fill="#14121e"/><path fill="#fffbed" d="M119 76L84 115H105L99 144L137 101H114Z"/></g></svg><span class="ts-over">2 jugadores · 2 móviles</span><strong>Duelo<br>online</strong><span class="ts-go">Jugar online <b>↗</b></span></button>
+<button type="button" id="soloLaunch" class="ts-row"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 7 0 0 1 16 0v2"/></svg><span>Individual<small>Conquista y desafíos</small></span><b>→</b></button>
+<details class="ts-local"><summary class="ts-row"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 12 0v1M15 5a3.5 3.5 0 0 1 0 7m2 2q5 1 5 6"/></svg><span>Dos jugadores<small>En el mismo móvil</small></span><b>＋</b></summary><div class="two setup-names">
     <div><label class="label" for="p0"><span style="color:#92b9ff">●</span> Jugador 1</label><input class="field" id="p0" maxlength="24" value="Jugador 1"></div>
     <div><label class="label" for="p1"><span style="color:#f598c7">●</span> Jugador 2</label><input class="field" id="p1" maxlength="24" value="Jugador 2"></div>
   </div>
   <label class="label" for="difficulty">Dificultad</label>
   <select class="field" id="difficulty"><option value="both">Media + difícil</option><option value="media">Media</option><option value="dificil">Difícil</option></select>
-  <button id="start" class="btn wide setup-start" type="button">EMPEZAR PARTIDA <span aria-hidden="true">→</span></button><button id="soloLaunch" class="btn wide online-launch" type="button">👑 JUGAR SOLO · CONQUISTA Y DESAFÍOS</button><button id="onlineLaunch" class="btn wide online-launch" type="button">🌐 JUGAR ONLINE · DOS MÓVILES</button>
+  <button id="start" class="btn wide setup-start" type="button">Empezar partida <span aria-hidden="true">→</span></button></details>
   <details class="setup-more">
     <summary>Reglas y opciones <span aria-hidden="true">⌄</span></summary>
     <div class="setup-details-body">
@@ -1787,7 +1848,7 @@ window.TRIVIA_MATCH = match;
 <script src="./solo.js?v=20261119-pista-50-puntos-v1"></script>
 
 <div id="onlineRoot" class="online-root" hidden aria-live="polite">
-  <div class="online-toolbar"><div class="online-logo">🌐 TRIVIA<span>·</span>SEIS <small style="font-size:11px;color:#9ce6e9">ONLINE</small></div><div style="display:flex;gap:6px"><button id="onlineSwitchRoom" class="online-exit" type="button" hidden>Otra sala (borra)</button><button id="onlineExit" class="online-exit" type="button">Salir</button></div></div>
+  <div class="online-toolbar"><div class="online-logo">TRIVIA<span>SEIS</span> <small style="font-size:11px;color:#9ce6e9">ONLINE</small></div><div style="display:flex;gap:6px"><button id="onlineSwitchRoom" class="online-exit" type="button" hidden>Otra sala (borra)</button><button id="onlineExit" class="online-exit" type="button">Salir</button></div></div>
   <div class="online-status" id="onlineConnectivity">Conectando…</div>
   <div id="onlineConnectionAlert" class="online-connection-alert" role="status" hidden></div>
   <div id="onlineView"><div class="online-card"><h2 class="online-heading">Preparando conexión…</h2></div></div>
@@ -1985,8 +2046,8 @@ function networkNotice(t){
 function working(action,yes){
  const b=view.querySelector(`[data-action="${action}"]`);
  if(!b)return;
- if(yes){if(!b.dataset.startLabel)b.dataset.startLabel=b.textContent;b.textContent='⏳ Conectando con Firebase…';b.classList.add('online-busy');b.disabled=true}
- else{b.textContent=b.dataset.startLabel||b.textContent;b.classList.remove('online-busy');b.disabled=false}
+ if(yes){if(!b.dataset.startLabel)b.dataset.startLabel=b.innerHTML;b.textContent='Conectando…';b.classList.add('online-busy');b.disabled=true}
+ else{if(b.dataset.startLabel)b.innerHTML=b.dataset.startLabel;b.classList.remove('online-busy');b.disabled=false}
 }
 function bounded(p,ms,errorText){
  let timer;return Promise.race([Promise.resolve(p),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(errorText)),ms)})]).finally(()=>clearTimeout(timer));
@@ -2102,17 +2163,15 @@ function renderHome(){
  const change=$('onlineSwitchRoom');if(change)change.hidden=true;
  const exit=$('onlineExit');if(exit)exit.textContent='Salir';
  lastRender='home';const invited=normCode(new URL(location.href).searchParams.get('sala'));
- basePage(`<div class="online-card"><div class="online-kicker">⚔️ DUELO EN TIEMPO REAL</div><h2 class="online-heading">${invited?'¡Te han invitado a jugar!':'Dos jugadores.<br>Dos móviles.'}</h2>
+ basePage(`<div class="online-card ts-hub"><h2 class="online-heading">${invited?'Únete al duelo':'Jugar online'}</h2>
  <label class="online-label" for="myOnlineName">Tu nombre</label><input class="online-field" id="myOnlineName" maxlength="24" autocomplete="nickname" value="${esc(myName)}">
- ${invited?`<p class="online-invitation">Código de invitación: <strong>${esc(invited)}</strong></p>`:'<p class="online-note" style="text-align:center">¿Te han enviado un código? Introdúcelo aquí:</p>'}
- <label class="online-label" for="myRoomCode">Código de seis caracteres</label><input class="online-field" id="myRoomCode" maxlength="6" autocapitalize="characters" spellcheck="false" placeholder="ABC234" value="${esc(invited)}">
- <button class="online-btn" data-action="join">${invited?'✓ UNIRME A ESTA SALA':'UNIRME A LA PARTIDA →'}</button>
- <div class="online-separator">ELIGE CÓMO QUIERES JUGAR</div>
-  <button class="online-btn ghost" data-action="create">🎡 MODO RULETA · Por turnos</button>
-  <button class="online-btn secondary" data-action="createVersus">⚔️ MODO VS · Los dos a la vez</button>
-  <button class="online-btn ghost" data-action="createGrid">🧩 TRES EN RAYA · Conquista casillas</button>
-  <p class="online-note" style="text-align:center">En VS: 10, 15 o 20 rondas, quesitos por categoría, asaltos para robar, penalizaciones de puntos, dobles ráfagas de 9 segundos y muerte súbita.</p>
- <p class="online-note">Para jugar los dos, solo el primer móvil debe crear la sala. El segundo tiene que unirse con el código.</p></div>`);
+ <label class="online-label" for="myRoomCode">${invited?'Tu invitación':'¿Tienes código?'}</label>
+ <div class="ts-join"><input class="online-field" id="myRoomCode" maxlength="6" autocapitalize="characters" spellcheck="false" placeholder="ABC234" value="${esc(invited)}"><button class="online-btn" data-action="join">Unirme →</button></div>
+ <div class="online-separator">O CREA UNA SALA</div>
+ <button class="online-btn ts-vs" data-action="createVersus"><span>Versus <small>Los dos a la vez · 10, 15 o 20 rondas</small></span><b>VS</b></button>
+ <button class="online-btn ghost" data-action="create">Ruleta <small>Por turnos</small></button>
+ <button class="online-btn ghost" data-action="createGrid">Tres en raya <small>Conquista casillas</small></button>
+ <p class="online-note">Crea la sala y comparte el código con tu rival.</p></div>`);
 }
 async function authReady(){
  if(auth.currentUser){uid=auth.currentUser.uid;return auth.currentUser}
@@ -2622,14 +2681,16 @@ function vsScoreboard(r){
   const owned=vsOwnedCheeses(r,w);
   const pendingCheeses=[0,1,2,3,4,5].filter(c=>!owned.includes(c)&&Number(r.vsCheeseProgress?.[w]?.[c]||0)>=1);
   return '<div class="vs-player '+(w===role?'self':'')+'"><div class="vs-name">'+esc(vsName(w))+(w===role?' · TÚ':'')+'</div><div class="vs-points">'+vsPts(vsTotalScore(r,w))+'</div>'+
-   '<div class="vs-cheese-score">🧀 '+owned.length+'/6 · +'+vsPts(owned.length*VS_CHEESE_POINTS)+' pts</div><div class="vs-cheese-icons" title="Categorías conquistadas">'+(owned.length?owned.map(i=>emojis[i]).join(' '):'—')+'</div>'+
-   '<div class="vs-cheese-progress" style="font-size:11px;color:#b9d6e6;margin-top:3px;line-height:1.25">'+(pendingCheeses.length?'🎯 A un acierto: '+pendingCheeses.map(i=>emojis[i]).join(' '):'2 aciertos por categoría = 1 quesito')+'</div>'+
-   '<div class="vs-streak">🔥 Racha: '+Number(r.vsStreaks?.[w]||0)+' · '+(r.phase==='vsQuestion'?(vsAnswered(r,w)?'✅ Enviada':'✍️ Respondiendo'):'PUNTOS')+'</div></div>';
+   '<div class="ts-segments" aria-label="Quesitos">'+labels.map((label,i)=>{
+    const state=owned.includes(i)?2:pendingCheeses.includes(i)?1:0;
+    const desc=esc(label)+' · '+state+'/2';
+    return '<i title="'+desc+'" aria-label="'+desc+'" role="img" style="--cat:'+colors[i]+';--fill:'+(state*50)+'%"></i>';
+   }).join('')+'</div><div class="vs-streak">'+owned.length+'/6 · Racha '+Number(r.vsStreaks?.[w]||0)+(r.phase==='vsQuestion'&&vsAnswered(r,w)?' · ✓ Enviada':'')+'</div></div>';
  }).join('')+'</div>';
 }
 function vsHeader(r){
  const live=r.phase==='vsQuestion';
- return '<div class="online-card '+(live?'vs-live-header':'')+'" style="padding:12px"><div class="online-flex"><span class="online-kicker">⚔️ VS · SALA '+esc(roomCode)+'</span><button class="online-exit" data-action="share">Compartir código</button></div>'+vsScoreboard(r)+'<div class="vs-round-badge">'+(r.vsRound?'RONDA '+r.vsRound+(r.vsRound>vsTotal(r)?' · MUERTE SÚBITA':' / '+vsTotal(r)):'DUELO SIMULTÁNEO')+(['vsCountdown','vsQuestion'].includes(r.phase)&&r.vsRound<=vsTotal(r)?' · ◆ BOTE '+vsPotValue(r):'')+'</div></div>';
+ return '<div class="online-card '+(live?'vs-live-header':'')+'" style="padding:12px"><div class="online-flex"><span class="online-kicker">SALA '+esc(roomCode)+'</span><button class="online-exit" data-action="share">Compartir código</button></div>'+vsScoreboard(r)+'<div class="vs-round-badge">'+(r.vsRound?'RONDA '+r.vsRound+(r.vsRound>vsTotal(r)?' · MUERTE SÚBITA':' / '+vsTotal(r)):'DUELO SIMULTÁNEO')+(['vsCountdown','vsQuestion'].includes(r.phase)&&r.vsRound<=vsTotal(r)?' · ◆ BOTE '+vsPotValue(r):'')+'</div></div>';
 }
 function vsTwistBanner(r){
  if(r.vsRaidActive)return '<div class="vs-twist-banner raid">⚔️ ASALTO DE QUESITOS<small>El ganador roba un quesito del rival (−1.000 para el rival y +1.000 si aún no lo tenía), gana hasta 350 puntos y el rival pierde hasta 350. Si no hay quesitos que robar, recibe +350 puntos.</small></div>';
@@ -2731,16 +2792,18 @@ function showVsRoom(r){
  let html=vsHeader(r);
  if(r.phase==='vsLobby'){
   const total=vsTotal(r),powers=vsPowerCounts(total);
-  const chooser=role==='host'?'<div class="vs-round-badge" style="margin:14px 0 8px">ELIGE EL NÚMERO DE PREGUNTAS</div><div class="vs-power-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+[10,15,20].map(n=>'<button type="button" class="vs-power '+(total===n?'active':'')+'" data-action="vsLength" data-count="'+n+'" style="min-height:52px;font-size:20px">'+n+'</button>').join('')+'</div>':
-    '<p class="vs-ready-state">📋 '+total+' preguntas seleccionadas. Esperando a que el anfitrión confirme.</p>';
-  html+='<div class="vs-mode-card"><div class="vs-title">⚔️ DUELO DE SABERES</div><p class="vs-subtitle">Misma pregunta, mismo momento. '+total+' rondas para decidir quién gana.</p>'+chooser+
+  const chooser=role==='host'?'<div class="vs-round-badge" style="margin:14px 0 8px">NÚMERO DE RONDAS</div><div class="vs-power-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+[10,15,20].map(n=>'<button type="button" class="vs-power '+(total===n?'active':'')+'" data-action="vsLength" data-count="'+n+'" style="min-height:52px;font-size:20px">'+n+'</button>').join('')+'</div>':
+    '<p class="vs-ready-state">'+total+' preguntas seleccionadas. Esperando a que el anfitrión confirme.</p>';
+  html+='<div class="vs-mode-card"><div class="vs-title">Versus</div><p class="vs-subtitle">Misma pregunta, mismo momento. '+total+' rondas para decidir quién gana.</p>'+chooser+
+  (role==='host'?'<button class="online-btn" data-action="vsStart">Empezar duelo →</button>':'<p class="vs-ready-state">Esperando a que el anfitrión empiece…</p>')+
+  '<details class="ts-rules"><summary>Cómo se juega</summary><p class="vs-legend">Cada barra del marcador es una categoría. Una barra a medias indica un acierto. Con dos consigues el quesito y 1.000 puntos.</p>'+
   '<section class="duel-panel"><strong>◆ Bote de 150 a 600 puntos</strong><small>Si solo tú aciertas, lo cobras. Si los dos acertáis o los dos falláis, sube 150. En la final gana el acierto más rápido.</small><strong>Elige para remontar</strong><small>Antes de cada tercera ronda, quien va detrás elige categoría. Se exceptúan la final y la categoría maldita.</small></section>'+
-  '<div class="vs-rules-grid"><div class="vs-rule"><strong>🧀 Conquista quesitos</strong>Cada jugador necesita acertar 2 preguntas de la misma categoría para conseguir su quesito (+1.000 puntos). Los dos podéis conseguir el de una misma categoría.</div>'+
-  '<div class="vs-rule"><strong>⚔️ Asalto</strong>El vencedor roba un quesito del rival y gana hasta 350 puntos; el rival pierde hasta 350. Si ya tenía ese quesito no suma 1.000 de nuevo.</div>'+
-  '<div class="vs-rule"><strong>💥 Penalización</strong>En rondas anunciadas, fallar o no contestar resta hasta 450 puntos.</div>'+
-  '<div class="vs-rule"><strong>⚡ Doble ráfaga</strong>Dos rondas rápidas seguidas: 9 segundos, dos opciones, puntos x2.</div></div>'+
-  '<p class="vs-legend">🏆 El marcador suma puntos por respuestas y +1.000 por cada quesito que conserves. Si te lo roban, pierdes esos 1.000 puntos. También hay apuestas, bombas, rachas x2, pistas y muerte súbita.</p>'+
-  (role==='host'?'<button class="online-btn" data-action="vsStart">EMPEZAR '+total+' PREGUNTAS →</button>':'<p class="vs-ready-state">Esperando a que el anfitrión empiece…</p>')+'</div>';
+  '<div class="vs-rules-grid"><div class="vs-rule"><strong>Quesitos</strong>Cada jugador necesita acertar 2 preguntas de la misma categoría para conseguir su quesito (+1.000 puntos). Los dos podéis conseguir el de una misma categoría.</div>'+
+  '<div class="vs-rule"><strong>Asalto</strong>El vencedor roba un quesito del rival y gana hasta 350 puntos; el rival pierde hasta 350. Si ya tenía ese quesito no suma 1.000 de nuevo.</div>'+
+  '<div class="vs-rule"><strong>Penalización</strong>En rondas anunciadas, fallar o no contestar resta hasta 450 puntos.</div>'+
+  '<div class="vs-rule"><strong>Doble ráfaga</strong>Dos rondas rápidas seguidas: 9 segundos, dos opciones, puntos x2.</div></div>'+
+  '<p class="vs-legend">El marcador suma puntos por respuestas y +1.000 por cada quesito que conserves. Si te lo roban, pierdes esos 1.000 puntos. También hay apuestas, bombas, rachas, pistas y muerte súbita.</p>'+
+  '</details></div>';
  }else if(r.phase==='vsCountdown'){
   const remains=Math.max(0,Math.ceil((Number(r.vsStartAt)-serverNow())/1000));
   html+='<div class="vs-mode-card"><div class="vs-title">'+emojis[r.cat]+' '+esc(labels[r.cat])+'</div>'+vsBonusBanner(r)+vsPowerBanner(r)+vsTwistBanner(r)+vsFormatBanner(r)+'<p class="vs-subtitle">Los dos recibiréis la misma pregunta</p><div id="vsIntroCountdown" class="vs-clock">'+remains+'</div><div class="vs-clock-label">PREPARADOS…</div></div>';
